@@ -1,0 +1,131 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #111;
+  color: #fff;
+  margin: 0;
+  padding: 0;
+}
+
+.products {
+  padding: 18px 6%;
+  text-align: center;
+}
+
+.products h2 {
+  font-size: 2.2rem;
+  margin: 20px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: #2c2c2c;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.4s ease;
+  animation: fadeUp 0.8s ease forwards;
+  opacity: 0;
+}
+
+.card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.card:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.card:nth-child(3) {
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(255, 0, 0, 0.3);
+}
+
+.card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.card-content h3 {
+  margin-top: 13px;
+  font-size: 1.2rem;
+  margin-bottom: 13px;
+}
+
+.card-content p {
+  margin-left: 13px;
+  margin-right: 13px;
+  font-size: 0.9rem;
+  color: #bbb;
+  margin-bottom: 13px;
+}
+
+.price {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  margin: 13px;
+  background: #ff2e2ea5;
+  color: #fff;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 13px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transform: skewX(-20deg);
+}
+
+.btn:hover::after {
+  animation: shine 0.8s forwards;
+}
+
+@keyframes shine {
+  100% {
+    left: 125%;
+  }
+}
+
+.btn:hover {
+  background: #ff0000;
+}
